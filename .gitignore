@@ -1,0 +1,15 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+**/build/
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+!distribution/SnipDroid-1.0.0.apk
+*.aab
+output-metadata.json
+local.properties
