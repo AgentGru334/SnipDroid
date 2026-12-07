@@ -26,11 +26,11 @@ jobs:
           set -o pipefail
           "$sdkmanager" --sdk_root="$sdkroot" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Test and assemble the release APK
-        run: ./gradlew :core:test :app:assembleRelease --stacktrace
+      - name: Test and build a debug APK
+        run: ./gradlew :core:test :app:assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v7
         with:
-          name: SnipDroid-release
-          path: app/build/outputs/apk/release/app-release.apk
+          name: SnipDroid-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error

@@ -138,8 +138,7 @@ class LibraryStore(context: Context) {
             return
         }
         try {
-            val parsed = BeefTextFormat.parse(file.readText())
-            libraryFlow.value = Library(parsed.groups, parsed.snippets)
+            libraryFlow.value = BeefTextFormat.readSavedLibrary(file.readText())
         } catch (error: Exception) {
             loadWarning = error.message ?: "Saved shortcuts could not be read."
             val backup = File(file.parentFile, "combos.json.bak")

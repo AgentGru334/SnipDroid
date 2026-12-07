@@ -98,6 +98,12 @@ object BeefTextFormat {
         return parseCsv(cleaned, now)
     }
 
+    /** Read the app's own snapshot, where zero saved shortcuts is a valid state. */
+    fun readSavedLibrary(text: String, now: Long = System.currentTimeMillis()): Library {
+        val parsed = parseJson(text, now, allowEmpty = true)
+        return Library(parsed.groups, parsed.snippets)
+    }
+
     fun merge(current: Library, parsed: ParsedImport, mode: ImportMode): Pair<Library, ImportReport> {
         if (mode == ImportMode.REPLACE_ALL) {
             return Library(parsed.groups, parsed.snippets) to ImportReport(
@@ -149,7 +155,7 @@ object BeefTextFormat {
         return Library(groups, snippets) to ImportReport(added, updated, skipped, groupsAdded, warnings)
     }
 
-    private fun parseJson(text: String, now: Long): ParsedImport {
+    private fun parseJson(text: String, now: Long, allowEmpty: Boolean = false): ParsedImport {
         val element = try {
             Json.parseToJsonElement(text)
         } catch (_: Exception) {
@@ -283,7 +289,7 @@ object BeefTextFormat {
         if (missingGroup > 0) {
             warnings += "$missingGroup shortcuts pointed at a missing group and were left ungrouped."
         }
-        if (snippets.isEmpty()) {
+        if (snippets.isEmpty() && !(allowEmpty && comboElements.isEmpty())) {
             throw ImportException("No usable shortcuts were found. BeefText exports need a snippet for each shortcut.")
         }
         return ParsedImport(version, groups, snippets, warnings)

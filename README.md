@@ -1,46 +1,44 @@
 # SnipDroid
 
-SnipDroid is an Android text expander in the spirit of [BeefText](https://github.com/xmichelo/Beeftext). Type a short keyword, such as `;brb`, and the phrase you saved is written in its place. Your keyboard stays the one you already use.
+SnipDroid is a text expander for Android. Type a shortcut like `;brb` and SnipDroid replaces it with your saved text. Keep using your usual keyboard, or bring over the shortcuts you already have in [BeefText](https://github.com/xmichelo/Beeftext).
 
-Shortcuts live on the phone. Nothing is uploaded.
+## Quick start
 
-## Install
+1. Open [SnipDroid Releases](https://github.com/AgentGru334/SnipDroid/releases) on your phone. Under **Assets** on the latest release, download `SnipDroid-<version>.apk` (not **Source code**). Open it. If Android asks, allow installs from the browser or file manager that opened it. You can turn that permission back off after installing.
+2. Open **SnipDroid → ⋮ → How shortcuts work**. Under **Try it here**, type `;brb`. With the example shortcuts still installed, it should turn into “Be right back — I'll reply in a few minutes.” This box works even when the accessibility service is off.
+3. On that same screen, tap **Enable** to open Android Accessibility settings. Choose **SnipDroid** and turn it on. On a Samsung phone, look under **Settings → Accessibility → Installed apps**.
+4. Go back to **How shortcuts work**. Type `;brb` in the **Service check** box, then try it in an ordinary note or message draft. The second box uses the same accessibility service that other apps use.
 
-1. Download `distribution/SnipDroid-1.0.0.apk` (or the APK attached to a GitHub Actions run).
-2. Open it on the phone and allow installation from your file manager or browser.
-3. Open SnipDroid. The first launch includes a few example shortcuts you can delete from the menu.
-4. Turn on expansion:
-   - On Android 13 and newer, open **App info** (also linked from **How shortcuts work**), tap the menu, and choose **Allow restricted settings** if Android has locked the switch.
-   - Then open **Settings → Accessibility → SnipDroid** and turn it on.
+**Switch grayed out or marked “Restricted setting”?** On Android 13 or later, if your phone shows this restriction, open **How shortcuts work → App info → ⋮ → Allow restricted settings**. Then return to Accessibility and enable SnipDroid. Only grant Accessibility if you trust the APK and its source.
 
-The app asks only for the vibrate permission, so a successful shortcut can give a short tap. It does not use the internet.
+## Make and use a shortcut
 
-## Use a shortcut
+<img src="docs/screenshots/01-library.png" width="255" alt="SnipDroid library with search, groups, and Add snippet"> <img src="docs/screenshots/02-new-snippet.png" width="255" alt="New snippet editor with Name, Keyword, and Snippet fields">
 
-A keyword that contains a symbol, such as `;brb` or `;email`, expands as soon as you finish typing it. That is the reliable trigger on a phone, because a semicolon almost never appears in the middle of a normal word.
+1. Tap **Add snippet**. Use a trigger such as `;hello`, and enter the text you want it to insert.
+2. Tap **Save**. Make sure the shortcut and its group (if it has one) are enabled.
+3. Type the trigger in a regular editable text field. A shortcut with a symbol can expand as soon as you finish typing it. A letters-only shortcut waits for Space, Enter, or Tab with the default settings. If one shortcut is the start of another (for example, `;gb` and `;gba`), type a space after `;gb` to select the shorter one.
+4. Tap a saved card to copy its text instead, or tap the pencil to edit it. Use **⋮ → Expansion** to change what triggers expansion and whether the triggering space is kept.
 
-A keyword made only of letters, such as `brb`, waits for Space, Enter, or Tab. That keeps it from firing while you are still typing a longer word. If a longer keyword starts with the one you just typed (`;gb` and `;gba`), press Space to choose the shorter one.
+## Import from BeefText
 
-The space you typed stays after the snippet. You can change that, and the other switches, under **Expansion** in the menu.
+1. Export your shortcuts from BeefText as JSON. If you need your groups, copy BeefText’s full combo list instead, usually found at `%APPDATA%\beeftext\comboList.json` on Windows.
+2. Copy the file to your phone. In SnipDroid, tap **⋮ → Import BeefText JSON → Choose JSON file** and pick it. You can also share a JSON file to SnipDroid from another app.
+3. On **Review import**, check the shortcut count, groups, and any warnings. Choose **Add new, keep mine** the first time. **Add new, update matches** overwrites matching shortcuts. **Replace everything** removes your existing phone library, so export a backup first.
+4. Check that an imported shortcut appears in your library and try it in a note. To test without your own export, download the [sample BeefText file](samples/beeftext-export.json), import it, and try `;addr`.
 
-Inside SnipDroid, **How shortcuts work** has a practice box that expands even before Accessibility is on, and a second box that is filled by the same service other apps use.
+HTML imports as plain text. Desktop-only BeefText actions such as PowerShell and Windows shortcut commands don’t run in SnipDroid. You can export your SnipDroid library as BeefText-compatible JSON.
 
-Tap a card to copy the snippet. Use the pencil to edit it, and hold a card for more actions. **+ Add snippet** creates one. Groups, search, and the full list are on the home screen.
+## Troubleshooting
 
-## Bring shortcuts over from BeefText
+| What happens | What to check |
+| --- | --- |
+| **Try it here** works but **Service check** doesn’t | Verify SnipDroid is enabled in Accessibility, then return to the app and try again. |
+| **Service check** works but another app doesn’t | Try a regular note or message field. SnipDroid skips passwords; some apps’ fields don’t support text replacement. You can still copy the snippet from its card. |
+| A shortcut does nothing anywhere | Check that it and its group are enabled. Try Space after a shorter shortcut with a shared prefix. In **Expansion**, check that the relevant trigger option is on. |
+| The import preview shows no shortcuts or warns about formatting | Verify you picked a BeefText JSON or its full `comboList.json`. Try the sample first, and don’t choose **Replace everything** while troubleshooting. |
 
-SnipDroid reads the JSON combo list BeefText writes, including version 10 and older exports.
-
-1. In BeefText, export the shortcuts as JSON. A file name that ends in `.csv` is the spreadsheet export; SnipDroid can read a simple keyword/snippet CSV too, but JSON keeps groups and dates.
-2. For groups, copy the full combo list. On Windows it is usually `%APPDATA%\beeftext\comboList.json`. The Export menu often leaves groups out.
-3. Send the file to the phone and choose **Import BeefText JSON**. You can add new shortcuts, overwrite ones with the same keyword, or replace the whole library.
-4. You can also share a `.json` file into SnipDroid from another app.
-
-`samples/beeftext-export.json` is a small file you can import to try the flow. Export from SnipDroid writes the same format, so the file can go back to BeefText.
-
-HTML snippets are stored as plain text. `#{powershell}` and `#{shortcut}` stay as written, because those actions cannot run on Android.
-
-These BeefText variables are filled in when the shortcut expands:
+## Supported BeefText variables
 
 | Variable | What it becomes |
 | --- | --- |
@@ -67,9 +65,9 @@ echo "sdk.dir=$ANDROID_HOME" > local.properties
 ./gradlew :core:test :app:assembleRelease
 ```
 
-The release APK is `app/build/outputs/apk/release/app-release.apk`.
+Gradle produces an unsigned release APK at `app/build/outputs/apk/release/app-release-unsigned.apk`. Use `:app:assembleDebug` for local testing. For public releases, see [Maintainer release setup](docs/releasing.md).
 
-Release builds are signed with `distribution/quicksnippet-release.jks` (alias `quicksnippet`, store and key password `quicksnippet`). That key is published so a later sideload can install over this one. Do not upload an app signed with it to the Play Store, and do not treat the signature as a private identity. Generate your own keystore if you ship a build people should trust as yours.
+**Moving from the old 1.0.0 test APK?** Android won’t update an installation signed with the old public test key. In the old app, use **⋮ → Export JSON** and save it outside the app. Uninstall the old build, install the signed APK from Releases, and import your backup. Uninstalling removes the on-device library, so verify the export first.
 
 ## Colors
 
