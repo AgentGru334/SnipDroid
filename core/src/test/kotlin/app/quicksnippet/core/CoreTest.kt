@@ -2,6 +2,7 @@ package app.quicksnippet.core
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.ZoneOffset
@@ -122,6 +123,23 @@ class BeefTextFormatTest {
         assertEquals(1, replaceReport.updated)
         assertEquals("Theirs", replaced.snippets.first { it.keyword == ";brb" }.body)
         assertEquals("local", replaced.snippets.first { it.keyword == ";brb" }.id)
+    }
+
+    @Test
+    fun savedLibraryRoundTripsAfterDeletingEveryShortcut() {
+        val group = Group("group-1", "Keep me", createdAt = 1_588_000_000_000, modifiedAt = 1_588_000_000_000)
+        for (library in listOf(Library(), Library(groups = listOf(group)))) {
+            val snapshot = BeefTextFormat.export(library)
+            assertEquals(library, BeefTextFormat.readSavedLibrary(snapshot))
+            assertThrows(ImportException::class.java) { BeefTextFormat.parse(snapshot) }
+        }
+    }
+
+    @Test
+    fun invalidSavedShortcutsAreNotMistakenForAnEmptyLibrary() {
+        assertThrows(ImportException::class.java) {
+            BeefTextFormat.readSavedLibrary("""{"groups":[],"combos":[{"keyword":";bad"}]}""")
+        }
     }
 
     @Test
